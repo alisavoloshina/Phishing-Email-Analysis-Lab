@@ -4,6 +4,7 @@
 
 This project demonstrates a simulated phishing campaign in an isolated virtual lab environment.
 The objective was to create a phishing email, open the embedded link, and investigate the interaction using email headers, Wireshark, browser history, and web server logs.
+
 **Important:** This is a controlled educational simulation. The email and website use a fictional company, Meridian Corp. No real credentials were collected or transmitted.
 
 
@@ -137,37 +138,38 @@ In this lab, the domain was deliberately mapped to the Kali Linux host using the
 
 ### Key Findings
 
-**Sender infrastructure:**
+- **Sender infrastructure:**
 
 The Received header indicates that the message originated from:
 `192.168.56.105` — Kali Linux.
 It was received by `MY-PC` using ESMTP.
 This is consistent with the controlled laboratory setup.
 
-**Sender identity:**
+- **Sender identity:**
 
 The From header contains the display name Meridian Corp IT Support.
 However, email display names and sender addresses can be forged. They do not independently establish the legitimacy of an organization or sender.
 
-**Reply-To:**
+- **Reply-To:**
 
 The Reply-To address differs from the From address.
 This is an additional attribute to investigate when analyzing unexpected messages.
 
-**Urgency indicators:**
+- **Urgency indicators:**
 
 The message contains X-Priority and Importance headers indicating high priority.
 These values can be manually configured and should not be treated as proof of legitimacy or actual message priority.
 
-**Email client identification:**
+- **Email client identification:**
 
 The X-Mailer header declares Microsoft Outlook 16.0.
 This is a sender-supplied value and does not independently prove which application generated the message.
 
-**Authentication information:**
+- **Authentication information:**
 
 The displayed headers do not contain SPF, DKIM or DMARC authentication results.
 Therefore, no conclusion about successful domain authentication can be made from this evidence.
+
 
 ## 7. Simulated Phishing Website
 
@@ -185,6 +187,7 @@ The website contained:
 The form was intentionally designed to be non-functional.
 The page was created exclusively for educational purposes. No credentials were collected or transmitted.
 
+
 ## 8. Network Traffic Analysis — Wireshark
 
 ![Wireshark HTTP Request](screenshots/04_wireshark-http-request.png)
@@ -195,6 +198,7 @@ The website used HTTP rather than HTTPS.
 Consequently, HTTP requests and responses were not protected by TLS encryption.
 In a real phishing investigation, this would be an important factor when assessing the security of the connection.
 
+
 ## 9. Web Server Log Analysis
 
 The website was hosted on Kali Linux using Python's built-in HTTP server.
@@ -204,18 +208,9 @@ The website was hosted on Kali Linux using Python's built-in HTTP server.
 ```bash
 sudo python3 -m http.server 80
 ```
-
 The server listened on port 80 and accepted HTTP requests from the Windows machine.
 
 ![Kali Web Server Logs](screenshots/05_kali-web-server-logs.png)
-
-### Observed Log Entry
-
-```text
-Serving HTTP on 0.0.0.0 port 80 (http://0.0.0.0:80/) ...
-
-192.168.56.102 - - [10/Dec/2026 15:33:53] "GET / HTTP/1.1" 304 -
-```
 
 ### Log Analysis
 
@@ -231,53 +226,19 @@ Serving HTTP on 0.0.0.0 port 80 (http://0.0.0.0:80/) ...
 **HTTP 304 — Not Modified**
 
 The server returned HTTP status code 304, indicating that the requested resource had not changed relative to the browser's cached copy.
-
-This is not an error. It is a normal HTTP caching response.
-
-The log confirms that the Windows machine sent an HTTP request to the Kali web server.
-
+It is a normal HTTP caching response.
 The source IP in the server log is consistent with the Windows virtual machine's configured IP address.
 
-## 11. Windows Browser History
+
+## 10. Windows Browser History
 
 After opening the link, the browser history on Windows was inspected.
-
-![Windows Browser History](evidence/06_windows-browser-history.png)
-
-*Figure 6. Browser history showing access to the simulated Meridian Corp website.*
-
 The browser history provides additional endpoint-side evidence that the website was visited.
 
-When correlated with the Wireshark capture and Kali web server logs, it supports the conclusion that the recipient opened the link and accessed the simulated website.
+![Windows Browser History](screenshots/06_windows-browser-history.png)
 
-## 12. Evidence Correlation
 
-The investigation used multiple independent sources of evidence.
-
-| Evidence Source | Finding | Investigation Value |
-|---|---|---|
-| Saved email (.eml) | Original phishing message | Email content and metadata |
-| Email headers | Sender and delivery information | Email origin and routing |
-| Website screenshot | Simulated corporate login page | Visual inspection |
-| Wireshark | HTTP request from Windows to Kali | Network communication |
-| Kali server logs | GET request from Windows | Server-side confirmation |
-| Browser history | Website visit recorded | Endpoint-side confirmation |
-
-### Reconstructed Event Timeline
-
-1. The email was created and sent from Kali Linux.
-2. The message was received by Thunderbird on Windows.
-3. The recipient opened the email.
-4. The recipient clicked the embedded link.
-5. Windows resolved the local domain to the Kali IP address.
-6. The browser sent an HTTP request to the Kali web server.
-7. Wireshark recorded the HTTP communication.
-8. The Kali server recorded the incoming request.
-9. The browser history recorded the website visit.
-
-The timeline is based on the observed laboratory activity. Exact timestamps should be normalized to a common timezone before comparing events across different machines.
-
-## 13. MITRE ATT&CK Mapping
+## 11. MITRE ATT&CK Mapping
 
 The simulated activity can be mapped to the following MITRE ATT&CK techniques:
 
@@ -290,23 +251,17 @@ These techniques describe the simulated phishing scenario and user interaction.
 
 No credential theft, malware execution or successful compromise was demonstrated.
 
-Reference: https://attack.mitre.org/
 
-## 14. SOC Analyst Assessment
+## 12. SOC Analyst Assessment
 
 ### Incident Classification
 
-**Incident type:** Phishing simulation
-
-**Severity:** Informational / Low
-
-**Affected endpoint:** Windows 11 virtual machine
-
-**Source:** Kali Linux — 192.168.56.105
-
-**Target:** Windows 11 — 192.168.56.102
-
-**Observed activity:** Phishing email delivery and user interaction with a simulated website.
+- **Incident type:** Phishing simulation
+- **Severity:** Informational / Low
+- **Affected endpoint:** Windows 11 virtual machine
+- **Source:** Kali Linux — 192.168.56.105
+- **Target:** Windows 11 — 192.168.56.102
+- **Observed activity:** Phishing email delivery and user interaction with a simulated website.
 
 ### Indicators of Phishing
 
@@ -336,45 +291,11 @@ Reference: https://attack.mitre.org/
 - No malware execution was part of the scenario.
 - No successful account compromise was demonstrated.
 
-## 15. Conclusion
 
-This laboratory exercise demonstrated a simulated phishing scenario and the investigation process from a SOC analyst's perspective.
+## 13. Conclusion
 
 The investigation combined email header analysis, website inspection, network traffic analysis, web server logs and browser history.
-
 The collected evidence confirmed that the Windows endpoint received the simulated phishing email, followed the embedded link and established an HTTP connection with the Kali Linux web server.
-
 The website was intentionally designed as a safe simulation. Its login form did not transmit or store user input.
 
 **Final assessment:** User interaction with a simulated phishing link was confirmed. Credential compromise and further malicious activity were not demonstrated.
-
-## 16. Skills Demonstrated
-
-- Phishing email creation and analysis.
-- Email header investigation.
-- Identification of social engineering indicators.
-- URL and website inspection.
-- SMTP fundamentals.
-- HTTP protocol analysis.
-- Wireshark packet inspection.
-- Linux web server administration.
-- Windows endpoint investigation.
-- Evidence collection and correlation.
-- MITRE ATT&CK mapping.
-- SOC incident documentation.
-
-## 17. Tools Used
-
-- Kali Linux
-- Windows 11
-- VirtualBox
-- Thunderbird
-- swaks
-- Wireshark
-- Python HTTP Server
-- HTML, CSS and JavaScript
-- MITRE ATT&CK Framework
-
----
-
-**Disclaimer:** This project was conducted in an isolated virtual laboratory environment for educational and cybersecurity training purposes. Meridian Corp is a fictional organization. No real users, credentials or external systems were targeted.
