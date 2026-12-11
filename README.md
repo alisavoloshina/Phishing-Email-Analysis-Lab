@@ -8,6 +8,7 @@ The objective was to create a phishing email, open the embedded link, and invest
 
 **Important:** This is a controlled educational simulation. The email and website use a fictional company, Meridian Corp. No real credentials were collected or transmitted.
 
+
 ## 2. Lab Objectives
 
 - Create and deliver a simulated phishing email.
@@ -17,6 +18,7 @@ The objective was to create a phishing email, open the embedded link, and invest
 - Capture and analyze HTTP traffic using Wireshark.
 - Correlate network traffic with web server logs.
 - Collect evidence from the Windows endpoint.
+
 
 ## 3. Lab Environment
 
@@ -29,8 +31,6 @@ The objective was to create a phishing email, open the embedded link, and invest
 | Wireshark | Network traffic analysis |
 | Python HTTP Server | Hosting the simulated website |
 | VirtualBox | Virtualization platform |
-
-### Network Configuration
 
 | Machine | IP Address | Role |
 |---|---|---|
@@ -45,11 +45,10 @@ A local DNS mapping was configured through the Windows `hosts` file:
 
 This allowed Windows to resolve the fictional domain to the Kali Linux web server without using an external DNS server.
 
+
 ## 4. Phishing Email Creation
 
 The email was generated using `swaks`. The message was delivered to the local Windows mail environment.
-
-### Email Configuration
 
 ```bash
 swaks \
@@ -77,45 +76,34 @@ swaks \
 </body></html>"
 ```
 
-### Email Evidence
+### Phishing email received in Thunderbird.
 
-![Phishing Email](evidence/01_phishing-email.png)
+![Phishing Email](screenshots/01_phishing-email.png)
 
-*Figure 1. Phishing email received in Thunderbird.*
 
-## 6. Phishing Email Analysis
+## 5. Phishing Email Analysis
 
 The email was designed to reproduce common social engineering techniques.
 
-### 6.1 Sender Analysis
-
-**From:**
-
-`Meridian Corp IT Support <security@meridian-corp.lab>`
+**From:** `Meridian Corp IT Support <security@meridian-corp.lab>`
 
 The sender display name impersonates a corporate IT support department.
 
 A display name is not proof of sender identity. It can be freely specified by the sender.
 
-**Reply-To:**
-
-`meridian.support@meridian-corp.lab`
+**Reply-To:** `meridian.support@meridian-corp.lab`
 
 The Reply-To address differs from the sender's email address. This is worth checking during an investigation because replies may be directed to a different mailbox.
 
-**To:**
-
-`manager@corp.lab`
+**To:** `manager@corp.lab`
 
 The intended recipient was a fictional corporate employee account.
-
-### 6.2 Subject Analysis
 
 `[ACTION REQUIRED] Meridian Corp - Corporate Portal Security Update`
 
 The subject uses urgency and an action-oriented message to encourage the recipient to open the email and follow the instructions.
 
-### 6.3 Social Engineering Indicators
+### Social Engineering Indicators
 
 | Indicator | Description | Security Risk |
 |---|---|---|
@@ -126,11 +114,7 @@ The subject uses urgency and an action-oriented message to encourage the recipie
 | Corporate impersonation | Claims to represent IT Support | Exploits organizational trust |
 | Embedded link | Directs the recipient to a corporate-looking portal | Encourages interaction with a potentially malicious website |
 
-### 6.4 URL Analysis
-
-Embedded URL:
-
-`http://meridian-corp.lab`
+Embedded URL: `http://meridian-corp.lab`
 
 The URL uses HTTP rather than HTTPS.
 
@@ -138,9 +122,8 @@ This means the connection does not provide TLS encryption or server authenticati
 
 In this lab, the domain was deliberately mapped to the Kali Linux host using the Windows `hosts` file.
 
-The website was hosted locally and was not an external phishing website.
 
-## 7. Email Header Analysis
+## 6. Email Header Analysis
 
 The original email was saved for further investigation and inspected in Thunderbird.
 
