@@ -185,39 +185,17 @@ The website contained:
 The form was intentionally designed to be non-functional.
 The page was created exclusively for educational purposes. No credentials were collected or transmitted.
 
-## 9. Network Traffic Analysis — Wireshark
-
-Wireshark was used to capture and inspect HTTP traffic between Windows and Kali Linux.
+## 8. Network Traffic Analysis — Wireshark
 
 ![Wireshark HTTP Request](screenshots/04_wireshark-http-request.png)
 
-### Observed HTTP Information
-
-The captured request contained the following information:
-
-| Field | Description |
-|---|---|
-| Source IP | 192.168.56.102 — Windows |
-| Destination IP | 192.168.56.105 — Kali |
-| Host | meridian-corp.lab |
-| HTTP Method | GET |
-| User-Agent | Browser identification |
-| Request URI | Requested website resource |
-| Timestamp | Time of the HTTP request |
-
 The HTTP request demonstrates that the Windows browser communicated with the simulated website hosted on Kali Linux.
 
-The initial email link points to the website root (`/`). Any additional request to `/login` should be treated as a separate HTTP request and documented according to the actual packet capture.
-
-### Security Observation
-
 The website used HTTP rather than HTTPS.
-
 Consequently, HTTP requests and responses were not protected by TLS encryption.
-
 In a real phishing investigation, this would be an important factor when assessing the security of the connection.
 
-## 10. Web Server Log Analysis
+## 9. Web Server Log Analysis
 
 The website was hosted on Kali Linux using Python's built-in HTTP server.
 
@@ -229,9 +207,7 @@ sudo python3 -m http.server 80
 
 The server listened on port 80 and accepted HTTP requests from the Windows machine.
 
-![Kali Web Server Logs](evidence/05_kali-web-server-logs.png)
-
-*Figure 5. Kali Linux web server access log.*
+![Kali Web Server Logs](screenshots/05_kali-web-server-logs.png)
 
 ### Observed Log Entry
 
