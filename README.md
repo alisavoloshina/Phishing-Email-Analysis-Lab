@@ -125,11 +125,7 @@ In this lab, the domain was deliberately mapped to the Kali Linux host using the
 
 ## 6. Email Header Analysis
 
-The original email was saved for further investigation and inspected in Thunderbird.
-
-![Email Headers](evidence/02_email-headers.png)
-
-*Figure 2. Raw email headers and message content.*
+![Email Headers](screenshots/02_email-headers.png)
 
 ### Important Email Headers
 
@@ -151,7 +147,7 @@ The original email was saved for further investigation and inspected in Thunderb
 
 ### Key Findings
 
-**1. Sender infrastructure**
+**Sender infrastructure**
 
 The Received header indicates that the message originated from:
 
@@ -161,49 +157,43 @@ It was received by `MY-PC` using ESMTP.
 
 This is consistent with the controlled laboratory setup.
 
-**2. Sender identity**
+**Sender identity**
 
 The From header contains the display name Meridian Corp IT Support.
 
 However, email display names and sender addresses can be forged. They do not independently establish the legitimacy of an organization or sender.
 
-**3. Reply-To**
+**Reply-To**
 
 The Reply-To address differs from the From address.
 
 This is an additional attribute to investigate when analyzing unexpected messages.
 
-**4. Urgency indicators**
+**Urgency indicators**
 
 The message contains X-Priority and Importance headers indicating high priority.
 
 These values can be manually configured and should not be treated as proof of legitimacy or actual message priority.
 
-**5. Email client identification**
+**Email client identification**
 
 The X-Mailer header declares Microsoft Outlook 16.0.
 
 This is a sender-supplied value and does not independently prove which application generated the message.
 
-**6. Timestamp inconsistency**
-
-The Date header uses `+0100`, while the Received header uses `+0200`.
-
-The timestamps therefore have different timezone offsets. The laboratory machine clocks and timezone settings should be checked before using these values to establish an accurate event timeline.
-
-**7. Authentication information**
+**Authentication information**
 
 The displayed headers do not contain SPF, DKIM or DMARC authentication results.
 
 Therefore, no conclusion about successful domain authentication can be made from this evidence.
 
-## 8. Simulated Phishing Website
+## 7. Simulated Phishing Website
 
 A one-page corporate portal was created on Kali Linux using HTML, CSS and JavaScript.
 
 The website imitated a fictional Meridian Corp employee authentication portal.
 
-![Phishing Website](evidence/03_phishing-website.png)
+![Phishing Website](screenshots/03_phishing-website.png)
 
 *Figure 3. Simulated Meridian Corp corporate portal opened in Windows.*
 
