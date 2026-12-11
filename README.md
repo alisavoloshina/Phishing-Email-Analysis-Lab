@@ -3,9 +3,7 @@
 ## 1. Overview
 
 This project demonstrates a simulated phishing campaign in an isolated virtual lab environment.
-
 The objective was to create a phishing email, open the embedded link, and investigate the interaction using email headers, Wireshark, browser history, and web server logs.
-
 **Important:** This is a controlled educational simulation. The email and website use a fictional company, Meridian Corp. No real credentials were collected or transmitted.
 
 
@@ -86,21 +84,15 @@ swaks \
 The email was designed to reproduce common social engineering techniques.
 
 **From:** `Meridian Corp IT Support <security@meridian-corp.lab>`
-
 The sender display name impersonates a corporate IT support department.
-
 A display name is not proof of sender identity. It can be freely specified by the sender.
 
 **Reply-To:** `meridian.support@meridian-corp.lab`
-
 The Reply-To address differs from the sender's email address. This is worth checking during an investigation because replies may be directed to a different mailbox.
 
 **To:** `manager@corp.lab`
-
 The intended recipient was a fictional corporate employee account.
-
 `[ACTION REQUIRED] Meridian Corp - Corporate Portal Security Update`
-
 The subject uses urgency and an action-oriented message to encourage the recipient to open the email and follow the instructions.
 
 ### Social Engineering Indicators
@@ -117,9 +109,7 @@ The subject uses urgency and an action-oriented message to encourage the recipie
 Embedded URL: `http://meridian-corp.lab`
 
 The URL uses HTTP rather than HTTPS.
-
 This means the connection does not provide TLS encryption or server authentication.
-
 In this lab, the domain was deliberately mapped to the Kali Linux host using the Windows `hosts` file.
 
 
@@ -147,57 +137,44 @@ In this lab, the domain was deliberately mapped to the Kali Linux host using the
 
 ### Key Findings
 
-**Sender infrastructure**
+**Sender infrastructure:**
 
 The Received header indicates that the message originated from:
-
 `192.168.56.105` — Kali Linux.
-
 It was received by `MY-PC` using ESMTP.
-
 This is consistent with the controlled laboratory setup.
 
-**Sender identity**
+**Sender identity:**
 
 The From header contains the display name Meridian Corp IT Support.
-
 However, email display names and sender addresses can be forged. They do not independently establish the legitimacy of an organization or sender.
 
-**Reply-To**
+**Reply-To:**
 
 The Reply-To address differs from the From address.
-
 This is an additional attribute to investigate when analyzing unexpected messages.
 
-**Urgency indicators**
+**Urgency indicators:**
 
 The message contains X-Priority and Importance headers indicating high priority.
-
 These values can be manually configured and should not be treated as proof of legitimacy or actual message priority.
 
-**Email client identification**
+**Email client identification:**
 
 The X-Mailer header declares Microsoft Outlook 16.0.
-
 This is a sender-supplied value and does not independently prove which application generated the message.
 
-**Authentication information**
+**Authentication information:**
 
 The displayed headers do not contain SPF, DKIM or DMARC authentication results.
-
 Therefore, no conclusion about successful domain authentication can be made from this evidence.
 
 ## 7. Simulated Phishing Website
 
-A one-page corporate portal was created on Kali Linux using HTML, CSS and JavaScript.
-
+A one-page corporate portal was created on Kali Linux.
 The website imitated a fictional Meridian Corp employee authentication portal.
 
 ![Phishing Website](screenshots/03_phishing-website.png)
-
-*Figure 3. Simulated Meridian Corp corporate portal opened in Windows.*
-
-### Website Behavior
 
 The website contained:
 - Fictional company branding.
@@ -206,37 +183,13 @@ The website contained:
 - A login button.
 
 The form was intentionally designed to be non-functional.
-
-JavaScript used:
-
-`event.preventDefault()`
-
-This prevented the default form submission behavior.
-
-The implementation did not use:
-- `fetch()`
-- XMLHttpRequest (XHR)
-- A backend authentication service.
-- Credential storage.
-- External data transmission.
-
-The login button displayed an explanatory message instead of submitting the entered information.
-
-**Security note:** The page was created exclusively for educational purposes. No credentials were collected or transmitted.
+The page was created exclusively for educational purposes. No credentials were collected or transmitted.
 
 ## 9. Network Traffic Analysis — Wireshark
 
 Wireshark was used to capture and inspect HTTP traffic between Windows and Kali Linux.
 
-![Wireshark HTTP Request](evidence/04_wireshark-http-request.png)
-
-*Figure 4. HTTP traffic generated when Windows accessed the simulated website.*
-
-### Wireshark Filter
-
-```text
-http.request
-```
+![Wireshark HTTP Request](screenshots/04_wireshark-http-request.png)
 
 ### Observed HTTP Information
 
